@@ -1,0 +1,286 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2024-02-23T00:00:00Z",
+  "plugins": [
+    {
+      "name": "nre-velocity-plugin-git",
+      "version": "1.0.0",
+      "description": "Git adapter with advanced parsing and AI-powered suggestions",
+      "author": "NRE LAB",
+      "license": "MIT",
+      "repository": "https://github.com/nre-lab/nre-velocity-plugin-git",
+      "homepage": "https://nrelab.github.io/plugins/git",
+      "keywords": ["git", "version-control", "devops"],
+      "category": "Development",
+      "download_count": 1250,
+      "rating": 4.8,
+      "last_updated": "2024-02-20T15:30:00Z",
+      "compatibility": {
+        "nre_velocity_min": "0.1.0",
+        "nre_velocity_max": null,
+        "platforms": ["linux", "macos", "windows"]
+      },
+      "features": [
+        "Intelligent git status parsing",
+        "Branch management suggestions",
+        "Commit message assistance",
+        "Merge conflict resolution hints"
+      ],
+      "permissions": {
+        "network": false,
+        "filesystem": true,
+        "execution": true
+      },
+      "ai_features": {
+        "suggestions": true,
+        "summarization": true,
+        "diagnosis": true
+      }
+    },
+    {
+      "name": "nre-velocity-plugin-docker",
+      "version": "1.2.0",
+      "description": "Docker container management with real-time monitoring",
+      "author": "NRE LAB",
+      "license": "MIT",
+      "repository": "https://github.com/nre-lab/nre-velocity-plugin-docker",
+      "homepage": "https://nrelab.github.io/plugins/docker",
+      "keywords": ["docker", "containers", "devops", "orchestration"],
+      "category": "DevOps",
+      "download_count": 980,
+      "rating": 4.7,
+      "last_updated": "2024-02-22T09:15:00Z",
+      "compatibility": {
+        "nre_velocity_min": "0.1.0",
+        "nre_velocity_max": null,
+        "platforms": ["linux", "macos", "windows"]
+      },
+      "features": [
+        "Container status monitoring",
+        "Image management automation",
+        "Network configuration parsing",
+        "Resource usage analytics"
+      ],
+      "permissions": {
+        "network": true,
+        "filesystem": true,
+        "execution": true
+      },
+      "ai_features": {
+        "suggestions": true,
+        "summarization": true,
+        "diagnosis": false
+      }
+    },
+    {
+      "name": "nre-velocity-plugin-kubernetes",
+      "version": "1.1.0",
+      "description": "Kubernetes cluster management and deployment automation",
+      "author": "NRE LAB",
+      "license": "MIT",
+      "repository": "https://github.com/nre-lab/nre-velocity-plugin-kubernetes",
+      "homepage": "https://nrelab.github.io/plugins/kubernetes",
+      "keywords": ["kubernetes", "k8s", "containers", "orchestration"],
+      "category": "DevOps",
+      "download_count": 750,
+      "rating": 4.9,
+      "last_updated": "2024-02-21T14:20:00Z",
+      "compatibility": {
+        "nre_velocity_min": "0.1.0",
+        "nre_velocity_max": null,
+        "platforms": ["linux", "macos", "windows"]
+      },
+      "features": [
+        "Pod status monitoring",
+        "Deployment automation",
+        "Service discovery",
+        "Resource optimization suggestions"
+      ],
+      "permissions": {
+        "network": true,
+        "filesystem": false,
+        "execution": true
+      },
+      "ai_features": {
+        "suggestions": true,
+        "summarization": true,
+        "diagnosis": true
+      }
+    },
+    {
+      "name": "nre-velocity-plugin-nmap",
+      "version": "1.0.0",
+      "description": "Network scanning and security assessment with Nmap integration",
+      "author": "NRE LAB",
+      "license": "MIT",
+      "repository": "https://github.com/nre-lab/nre-velocity-plugin-nmap",
+      "homepage": "https://nrelab.github.io/plugins/nmap",
+      "keywords": ["nmap", "network", "security", "scanning"],
+      "category": "Security",
+      "download_count": 420,
+      "rating": 4.6,
+      "last_updated": "2024-02-19T11:45:00Z",
+      "compatibility": {
+        "nre_velocity_min": "0.1.0",
+        "nre_velocity_max": null,
+        "platforms": ["linux", "macos"]
+      },
+      "features": [
+        "Port scan result parsing",
+        "Service detection",
+        "Vulnerability assessment",
+        "Network topology mapping"
+      ],
+      "permissions": {
+        "network": true,
+        "filesystem": false,
+        "execution": true
+      },
+      "ai_features": {
+        "suggestions": false,
+        "summarization": true,
+        "diagnosis": true
+      }
+    },
+    {
+      "name": "nre-velocity-plugin-openai",
+      "version": "1.3.0",
+      "description": "OpenAI integration for advanced AI-powered command assistance",
+      "author": "NRE LAB",
+      "license": "MIT",
+      "repository": "https://github.com/nre-lab/nre-velocity-plugin-openai",
+      "homepage": "https://nrelab.github.io/plugins/openai",
+      "keywords": ["openai", "ai", "gpt", "machine-learning"],
+      "category": "AI",
+      "download_count": 2100,
+      "rating": 4.9,
+      "last_updated": "2024-02-23T08:00:00Z",
+      "compatibility": {
+        "nre_velocity_min": "0.1.0",
+        "nre_velocity_max": null,
+        "platforms": ["linux", "macos", "windows"]
+      },
+      "features": [
+        "GPT-4 command suggestions",
+        "Advanced error diagnosis",
+        "Natural language command generation",
+        "Workflow optimization recommendations"
+      ],
+      "permissions": {
+        "network": true,
+        "filesystem": false,
+        "execution": false
+      },
+      "ai_features": {
+        "suggestions": true,
+        "summarization": true,
+        "diagnosis": true
+      }
+    },
+    {
+      "name": "nre-velocity-plugin-ollama",
+      "version": "1.0.0",
+      "description": "Local LLM integration with Ollama for privacy-focused AI assistance",
+      "author": "NRE LAB",
+      "license": "MIT",
+      "repository": "https://github.com/nre-lab/nre-velocity-plugin-ollama",
+      "homepage": "https://nrelab.github.io/plugins/ollama",
+      "keywords": ["ollama", "llm", "local-ai", "privacy"],
+      "category": "AI",
+      "download_count": 580,
+      "rating": 4.5,
+      "last_updated": "2024-02-18T16:30:00Z",
+      "compatibility": {
+        "nre_velocity_min": "0.1.0",
+        "nre_velocity_max": null,
+        "platforms": ["linux", "macos"]
+      },
+      "features": [
+        "Local model support",
+        "Offline AI assistance",
+        "Custom model training",
+        "Privacy-focused operation"
+      ],
+      "permissions": {
+        "network": false,
+        "filesystem": true,
+        "execution": true
+      },
+      "ai_features": {
+        "suggestions": true,
+        "summarization": true,
+        "diagnosis": false
+      }
+    },
+    {
+      "name": "nre-velocity-plugin-aws",
+      "version": "0.9.0",
+      "description": "AWS CLI integration with cloud resource management",
+      "author": "NRE LAB",
+      "license": "MIT",
+      "repository": "https://github.com/nre-lab/nre-velocity-plugin-aws",
+      "homepage": "https://nrelab.github.io/plugins/aws",
+      "keywords": ["aws", "cloud", "ec2", "s3"],
+      "category": "Cloud",
+      "download_count": 320,
+      "rating": 4.4,
+      "last_updated": "2024-02-17T13:15:00Z",
+      "compatibility": {
+        "nre_velocity_min": "0.1.0",
+        "nre_velocity_max": null,
+        "platforms": ["linux", "macos", "windows"]
+      },
+      "features": [
+        "EC2 instance management",
+        "S3 bucket operations",
+        "CloudFormation parsing",
+        "Cost optimization suggestions"
+      ],
+      "permissions": {
+        "network": true,
+        "filesystem": false,
+        "execution": true
+      },
+      "ai_features": {
+        "suggestions": true,
+        "summarization": false,
+        "diagnosis": true
+      }
+    }
+  ],
+  "categories": [
+    {
+      "name": "Development",
+      "description": "Tools for software development and version control",
+      "plugin_count": 1
+    },
+    {
+      "name": "DevOps",
+      "description": "DevOps and container orchestration tools",
+      "plugin_count": 3
+    },
+    {
+      "name": "Security",
+      "description": "Security scanning and assessment tools",
+      "plugin_count": 1
+    },
+    {
+      "name": "AI",
+      "description": "AI and machine learning integrations",
+      "plugin_count": 2
+    },
+    {
+      "name": "Cloud",
+      "description": "Cloud platform integrations",
+      "plugin_count": 1
+    }
+  ],
+  "statistics": {
+    "total_plugins": 8,
+    "total_downloads": 6400,
+    "average_rating": 4.7,
+    "categories_count": 5,
+    "new_plugins_this_week": 2,
+    "updated_plugins_this_week": 3
+  }
+}

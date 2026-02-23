@@ -1,0 +1,83 @@
+[package]
+name = "nre-velocity"
+version = "0.1.0"
+edition = "2021"
+description = "NRE Velocity - The high-speed execution layer for any CLI"
+authors = ["NRE LAB"]
+license = "MIT"
+repository = "https://github.com/nre-lab/nre-velocity"
+homepage = "https://nre-velocity.dev"
+keywords = ["cli", "automation", "terminal", "ai", "distributed"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+# Core async runtime
+tokio = { version = "1.0", features = ["full"] }
+tokio-process = "0.2"
+
+# TUI
+ratatui = "0.24"
+crossterm = "0.27"
+
+# GUI (Tauri)
+tauri = { version = "1.0", features = ["api-all"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Async processing
+async-process = "2.0"
+futures = "0.3"
+
+# Event handling
+tokio-tungstenite = "0.20"
+uuid = { version = "1.0", features = ["v4"] }
+
+# Performance
+rayon = "1.8"
+
+# PTY for terminal emulation
+portable-pty = "0.8"
+
+# Configuration
+config = "0.14"
+toml = "0.8"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# CLI integration
+clap = { version = "4.0", features = ["derive"] }
+
+# AI integration (optional)
+reqwest = { version = "0.11", features = ["json"] }
+
+[workspace]
+members = [
+    "engine",
+    "adapters",
+    "ui/tui",
+    "ui/gui",
+    "core",
+    "plugins"
+]
+
+[[bin]]
+name = "nre"
+path = "src/bin/nre.rs"
+
+[[bin]]
+name = "nre-velocity"
+path = "src/main.rs"
+
+[[bin]]
+name = "nre-velocity-tui"
+path = "src/bin/tui.rs"
+
+[[bin]]
+name = "nre-velocity-gui"
+path = "src/bin/gui.rs"
+
+[lib]
+name = "nre_velocity"
+path = "src/lib.rs"

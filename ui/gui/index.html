@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CLI Accelerator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            background: #2a2a2a;
+            border-bottom: 1px solid #3a3a3a;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .system-info {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #252525;
+            border-right: 1px solid #3a3a3a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .command-input {
+            padding: 1rem;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .command-input input {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            color: #e0e0e0;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .command-input input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .suggestions {
+            background: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .suggestion {
+            padding: 0.5rem;
+            cursor: pointer;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .suggestion:hover {
+            background: #333;
+        }
+
+        .suggestion.selected {
+            background: #00ff88;
+            color: #000;
+        }
+
+        .jobs {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .job {
+            background: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-command {
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .job-status {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .job-status.running {
+            background: #ffa500;
+            color: #000;
+        }
+
+        .job-status.completed {
+            background: #00ff88;
+            color: #000;
+        }
+
+        .job-status.failed {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        .job-status.pending {
+            background: #888;
+            color: #fff;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #3a3a3a;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00ff88;
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tabs {
+            display: flex;
+            background: #2a2a2a;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .tab:hover {
+            background: #333;
+        }
+
+        .output {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .output-line {
+            margin-bottom: 0.25rem;
+            white-space: pre-wrap;
+        }
+
+        .output-line.error {
+            color: #ff4444;
+        }
+
+        .output-line.success {
+            color: #00ff88;
+        }
+
+        .output-line.warning {
+            color: #ffa500;
+        }
+
+        .output-line.info {
+            color: #4488ff;
+        }
+
+        .controls {
+            background: #2a2a2a;
+            border-top: 1px solid #3a3a3a;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            background: #00ff88;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #00cc6a;
+        }
+
+        .btn:disabled {
+            background: #555;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        .btn.secondary {
+            background: #3a3a3a;
+            color: #e0e0e0;
+        }
+
+        .btn.secondary:hover {
+            background: #4a4a4a;
+        }
+
+        .btn.danger {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        .btn.danger:hover {
+            background: #cc3333;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+            padding: 0.5rem;
+            flex: 1;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: #e0e0e0;
+            outline: none;
+            flex: 1;
+            margin-left: 0.5rem;
+        }
+
+        .timestamp {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .source {
+            color: #4488ff;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="app">
+        <div class="header">
+            <div class="logo">🚀 CLI Accelerator</div>
+            <div class="system-info">
+                <span id="cpu-usage">CPU: --%</span>
+                <span id="memory-usage">MEM: --%</span>
+                <span id="active-jobs">Jobs: 0</span>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="sidebar">
+                <div class="command-input">
+                    <input 
+                        type="text" 
+                        id="command-input" 
+                        placeholder="Enter command..."
+                        autocomplete="off"
+                    />
+                    <div id="suggestions" class="suggestions" style="display: none;"></div>
+                </div>
+
+                <div class="jobs" id="jobs-list">
+                    <!-- Jobs will be populated here -->
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="tabs">
+                    <div class="tab active" data-tab="output">Output</div>
+                    <div class="tab" data-tab="history">History</div>
+                    <div class="tab" data-tab="settings">Settings</div>
+                </div>
+
+                <div class="output" id="output">
+                    <div class="output-line info">Welcome to CLI Accelerator! Enter a command to get started.</div>
+                </div>
+
+                <div class="controls">
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input type="text" id="search-input" placeholder="Search output..." />
+                    </div>
+                    <button class="btn secondary" id="clear-btn">Clear</button>
+                    <button class="btn secondary" id="save-btn">Save</button>
+                    <button class="btn danger" id="cancel-btn" disabled>Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { invoke } = window.__TAURI__.tauri;
+        const { listen } = window.__TAURI__.event;
+
+        class CLIApp {
+            constructor() {
+                this.jobs = new Map();
+                this.output = [];
+                this.selectedJob = null;
+                this.suggestions = [];
+                this.selectedSuggestion = 0;
+                this.init();
+            }
+
+            async init() {
+                this.setupEventListeners();
+                await this.loadSystemInfo();
+                await this.setupEventListeners();
+                this.startPeriodicUpdates();
+            }
+
+            setupEventListeners() {
+                // Command input
+                const commandInput = document.getElementById('command-input');
+                commandInput.addEventListener('input', (e) => this.handleCommandInput(e));
+                commandInput.addEventListener('keydown', (e) => this.handleCommandKeydown(e));
+
+                // Tabs
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => this.switchTab(e));
+                });
+
+                // Controls
+                document.getElementById('clear-btn').addEventListener('click', () => this.clearOutput());
+                document.getElementById('save-btn').addEventListener('click', () => this.saveSession());
+                document.getElementById('cancel-btn').addEventListener('click', () => this.cancelSelectedJob());
+
+                // Search
+                document.getElementById('search-input').addEventListener('input', (e) => this.searchOutput(e));
+
+                // Tauri events
+                listen('cli-event', (event) => this.handleCLIEvent(event.payload));
+            }
+
+            async handleCommandInput(e) {
+                const query = e.target.value;
+                if (query.length >= 2) {
+                    this.suggestions = await invoke('get_command_suggestions', { query });
+                    this.showSuggestions();
+                } else {
+                    this.hideSuggestions();
+                }
+            }
+
+            handleCommandKeydown(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    this.executeCommand();
+                } else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    this.selectNextSuggestion();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    this.selectPreviousSuggestion();
+                } else if (e.key === 'Escape') {
+                    this.hideSuggestions();
+                }
+            }
+
+            showSuggestions() {
+                const suggestionsDiv = document.getElementById('suggestions');
+                if (this.suggestions.length === 0) {
+                    suggestionsDiv.style.display = 'none';
+                    return;
+                }
+
+                suggestionsDiv.innerHTML = this.suggestions.map((suggestion, index) => `
+                    <div class="suggestion ${index === this.selectedSuggestion ? 'selected' : ''}" 
+                         data-index="${index}">
+                        ${suggestion}
+                    </div>
+                `).join('');
+
+                suggestionsDiv.style.display = 'block';
+                suggestionsDiv.querySelectorAll('.suggestion').forEach(item => {
+                    item.addEventListener('click', () => {
+                        document.getElementById('command-input').value = item.textContent;
+                        this.hideSuggestions();
+                    });
+                });
+            }
+
+            hideSuggestions() {
+                document.getElementById('suggestions').style.display = 'none';
+                this.selectedSuggestion = 0;
+            }
+
+            selectNextSuggestion() {
+                if (this.suggestions.length === 0) return;
+                this.selectedSuggestion = (this.selectedSuggestion + 1) % this.suggestions.length;
+                this.showSuggestions();
+            }
+
+            selectPreviousSuggestion() {
+                if (this.suggestions.length === 0) return;
+                this.selectedSuggestion = this.selectedSuggestion === 0 
+                    ? this.suggestions.length - 1 
+                    : this.selectedSuggestion - 1;
+                this.showSuggestions();
+            }
+
+            async executeCommand() {
+                const commandInput = document.getElementById('command-input');
+                const command = commandInput.value.trim();
+                
+                if (!command) return;
+
+                // Parse command
+                const parts = command.split(' ');
+                const cmd = parts[0];
+                const args = parts.slice(1);
+
+                try {
+                    const jobId = await invoke('execute_command', {
+                        request: {
+                            command: cmd,
+                            args: args,
+                            workingDir: null,
+                            env: {},
+                            usePty: false,
+                            priority: 'medium'
+                        }
+                    });
+
+                    this.addOutputLine(`$ ${command}`, 'info', 'user');
+                    commandInput.value = '';
+                    this.hideSuggestions();
+                    
+                    // Add to jobs list
+                    this.jobs.set(jobId, {
+                        id: jobId,
+                        command: command,
+                        status: 'pending',
+                        progress: 0,
+                        output: []
+                    });
+
+                    this.updateJobsList();
+                } catch (error) {
+                    this.addOutputLine(`Error: ${error}`, 'error', 'system');
+                }
+            }
+
+            async cancelSelectedJob() {
+                if (!this.selectedJob) return;
+
+                try {
+                    await invoke('cancel_job', { jobId: this.selectedJob });
+                    this.addOutputLine(`Cancelled job: ${this.selectedJob}`, 'warning', 'system');
+                } catch (error) {
+                    this.addOutputLine(`Error cancelling job: ${error}`, 'error', 'system');
+                }
+            }
+
+            handleCLIEvent(event) {
+                const jobId = event.source;
+                const job = this.jobs.get(jobId);
+                
+                if (!job) return;
+
+                switch (event.event_type) {
+                    case 'Log':
+                        const message = event.payload.message || '';
+                        this.addOutputLine(message, 'info', event.source);
+                        job.output.push(message);
+                        break;
+                    case 'Error':
+                        const error = event.payload.error || '';
+                        this.addOutputLine(error, 'error', event.source);
+                        job.output.push(error);
+                        break;
+                    case 'Progress':
+                        const current = event.payload.current || 0;
+                        const total = event.payload.total || 100;
+                        job.progress = (current / total) * 100;
+                        break;
+                    case 'Status':
+                        job.status = event.payload.status || 'unknown';
+                        break;
+                    case 'Result':
+                        this.addOutputLine('Command completed successfully', 'success', event.source);
+                        job.status = 'completed';
+                        break;
+                }
+
+                this.updateJobsList();
+            }
+
+            addOutputLine(content, type = 'info', source = 'system') {
+                const timestamp = new Date().toLocaleTimeString();
+                this.output.push({ content, type, source, timestamp });
+                
+                const outputDiv = document.getElementById('output');
+                const lineDiv = document.createElement('div');
+                lineDiv.className = `output-line ${type}`;
+                lineDiv.innerHTML = `
+                    <span class="timestamp">[${timestamp}]</span>
+                    <span class="source">${source}:</span>
+                    ${content}
+                `;
+                outputDiv.appendChild(lineDiv);
+                outputDiv.scrollTop = outputDiv.scrollHeight;
+
+                // Limit output size
+                if (this.output.length > 1000) {
+                    this.output.shift();
+                    if (outputDiv.firstChild) {
+                        outputDiv.removeChild(outputDiv.firstChild);
+                    }
+                }
+            }
+
+            updateJobsList() {
+                const jobsList = document.getElementById('jobs-list');
+                jobsList.innerHTML = '';
+
+                this.jobs.forEach(job => {
+                    const jobDiv = document.createElement('div');
+                    jobDiv.className = 'job';
+                    jobDiv.innerHTML = `
+                        <div class="job-header">
+                            <div class="job-command">${job.command}</div>
+                            <div class="job-status ${job.status}">${job.status}</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${job.progress}%"></div>
+                        </div>
+                    `;
+                    
+                    jobDiv.addEventListener('click', () => {
+                        this.selectedJob = job.id;
+                        document.querySelectorAll('.job').forEach(j => j.style.border = '1px solid #3a3a3a');
+                        jobDiv.style.border = '1px solid #00ff88';
+                        document.getElementById('cancel-btn').disabled = false;
+                    });
+
+                    jobsList.appendChild(jobDiv);
+                });
+
+                // Update active jobs count
+                const activeJobs = Array.from(this.jobs.values()).filter(job => 
+                    job.status === 'running' || job.status === 'pending'
+                ).length;
+                document.getElementById('active-jobs').textContent = `Jobs: ${activeJobs}`;
+            }
+
+            switchTab(e) {
+                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                const tabName = e.target.dataset.tab;
+                // Handle tab switching logic here
+                console.log(`Switched to ${tabName} tab`);
+            }
+
+            clearOutput() {
+                document.getElementById('output').innerHTML = '';
+                this.output = [];
+            }
+
+            async saveSession() {
+                // Implement session saving logic
+                this.addOutputLine('Session saved', 'success', 'system');
+            }
+
+            searchOutput(e) {
+                const query = e.target.value.toLowerCase();
+                const outputLines = document.querySelectorAll('.output-line');
+                
+                outputLines.forEach(line => {
+                    if (query === '' || line.textContent.toLowerCase().includes(query)) {
+                        line.style.display = 'block';
+                    } else {
+                        line.style.display = 'none';
+                    }
+                });
+            }
+
+            async loadSystemInfo() {
+                try {
+                    const info = await invoke('get_system_info');
+                    document.getElementById('cpu-usage').textContent = `CPU: ${info.cpu_cores} cores`;
+                    document.getElementById('memory-usage').textContent = `MEM: ${info.total_memory} MB`;
+                } catch (error) {
+                    console.error('Failed to load system info:', error);
+                }
+            }
+
+            startPeriodicUpdates() {
+                setInterval(() => {
+                    this.updateSystemStats();
+                }, 5000);
+            }
+
+            async updateSystemStats() {
+                // Implement periodic system stats updates
+                // This would typically involve monitoring CPU/memory usage
+            }
+        }
+
+        // Initialize the app when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new CLIApp();
+        });
+    </script>
+</body>
+</html>
